@@ -1,0 +1,17 @@
+<!-- Sidebar — collapsible left navigation (Alpine). Drop your own links inside <nav>. -->
+<aside class="gb-card" x-data="{ open: true }" style="width:15rem">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem">
+    <div>
+      <strong>Gearbox</strong>
+      <div class="gb-muted" style="font-size:.85rem">Component library</div>
+    </div>
+    <button class="gb-nav__toggle" @click="open = !open" aria-label="Toggle navigation">
+      <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-menu"></use></svg>
+    </button>
+  </div>
+  <nav x-show="open" style="margin-top:1rem;display:flex;flex-direction:column">
+    <a href="#card">Card</a>
+    <a href="#modal">Modal</a>
+    <a href="#data-table">Data table</a>
+  </nav>
+</aside>

@@ -1,0 +1,11 @@
+<!-- Tabs — client-side tab set with Alpine local state. -->
+<div x-data="{ tab: 'one' }">
+  <div class="gb-tabs">
+    <button @click="tab='one'" :class="{ active: tab==='one' }">Overview</button>
+    <button @click="tab='two'" :class="{ active: tab==='two' }">Details</button>
+  </div>
+  <div class="gb-tabpanel">
+    <p x-show="tab==='one'" class="gb-muted">Overview content.</p>
+    <p x-show="tab==='two'" class="gb-muted" x-cloak>Details content.</p>
+  </div>
+</div>

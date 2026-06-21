@@ -1,0 +1,16 @@
+<!-- Modal — Alpine-toggled overlay. The dialog surface is a native Pico <article>;
+     gb-overlay fills the gap (Pico has no full-screen backdrop). Teleported to <body>. -->
+<div x-data="{ open:false }">
+  <button @click="open=true">Open modal</button>
+  <template x-teleport="body">
+    <div class="gb-overlay" x-show="open" x-cloak @click.self="open=false">
+      <article>
+        <header><strong>Modal title</strong></header>
+        <p class="gb-muted">Modal body content goes here.</p>
+        <footer style="text-align:right">
+          <button class="secondary" @click="open=false">Close</button>
+        </footer>
+      </article>
+    </div>
+  </template>
+</div>

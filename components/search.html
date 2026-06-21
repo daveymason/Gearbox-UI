@@ -1,0 +1,17 @@
+<!-- Active search — HTMX fires as you type (debounced) and swaps in the results.
+     The server handles GET /search?q=… and returns the result markup for #results. -->
+<div>
+  <label for="q" class="gb-muted">Search users</label>
+  <input id="q" type="search" name="q" placeholder="Start typing a name…"
+         hx-get="/search"
+         hx-trigger="input changed delay:400ms, search"
+         hx-target="#results"
+         hx-indicator="#search-spin">
+  <span id="search-spin" class="gb-spinner htmx-indicator" aria-hidden="true" style="margin-left:.5rem"></span>
+
+  <!-- Static rows stand in for the server response so the example renders offline. -->
+  <div id="results" class="gb-stack" style="margin-top:.85rem">
+    <article>Ada Lovelace <span class="gb-muted">· London</span></article>
+    <article>Alan Turing <span class="gb-muted">· Manchester</span></article>
+  </div>
+</div>

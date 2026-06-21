@@ -1,0 +1,10 @@
+<!-- Dropdown — Alpine menu that closes on outside click. The trigger is a native
+     Pico button; gb-menu styles the popover (Pico has no click-to-close menu). -->
+<div x-data="{ open:false }" style="position:relative;display:inline-block">
+  <button class="outline" @click="open=!open" @click.outside="open=false">Menu ▾</button>
+  <ul class="gb-menu" x-show="open" x-cloak>
+    <li><a href="#">Profile</a></li>
+    <li><a href="#">Settings</a></li>
+    <li><a href="#">Sign out</a></li>
+  </ul>
+</div>

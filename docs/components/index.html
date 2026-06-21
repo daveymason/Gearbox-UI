@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gearbox-UI — Components</title>
+  <meta name="description" content="Every Gearbox-UI component, live, with copy-paste HTML.">
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2.*/css/pico.min.css">
+  <link rel="stylesheet" href="/core/gearbox.css">
+  <link rel="stylesheet" href="/docs/styles.css">
+  <script type="module" src="/core/gearbox.js"></script>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="gb-nav" x-data="{ open: false }">
+    <div class="gb-nav__inner">
+      <a class="gb-brand" href="/">
+        <img src="/Logo-mark.png" alt="Gearbox-UI">
+        <span>Gearbox<span style="color:var(--gb-accent)">UI</span></span>
+      </a>
+      <button class="gb-nav__toggle" @click="open = !open" aria-label="Toggle menu" :aria-expanded="open">
+        <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-menu"></use></svg>
+      </button>
+      <div class="gb-nav__links" x-show="open || window.innerWidth > 832" x-cloak>
+        <a href="/">Home</a>
+        <a href="/docs/components/" aria-current="page">Components</a>
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="gb-nav__actions">
+        <select data-gb-theme aria-label="Select theme">
+          <option value="default">Default</option>
+          <option value="glass">Glass</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gb-docs" style="padding-block:1.5rem">
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="gb-docs__nav gb-card">
+      <h4>Components</h4>
+      <a href="#card">Card</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#badge">Badge</a>
+      <a href="#form-group">Form group</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#modal">Modal</a>
+      <a href="#toast">Toast</a>
+      <a href="#data-table">Data table</a>
+      <a href="#nav">Navbar</a>
+      <a href="#breadcrumb">Breadcrumb</a>
+      <a href="#pagination">Pagination</a>
+      <a href="#accordion">Accordion</a>
+      <a href="#alert">Alert</a>
+      <a href="#avatar">Avatar</a>
+      <a href="#tooltip">Tooltip</a>
+      <a href="#progress">Progress</a>
+      <a href="#spinner">Spinner</a>
+      <a href="#button-group">Button group</a>
+      <a href="#switch">Switch</a>
+      <a href="#password">Password toggle</a>
+      <h4 style="margin-top:1.25rem">Server-driven (HTMX)</h4>
+      <a href="#search">Active search</a>
+      <a href="#inline-edit">Click to edit</a>
+      <a href="#load-more">Load more</a>
+      <h4 style="margin-top:1.25rem">Guides</h4>
+      <a href="/docs/">Getting started</a>
+      <a href="/docs/#theming">Theming</a>
+      <a href="/docs/#install">Installation</a>
+    </aside>
+
+    <!-- ===================== CONTENT ===================== -->
+    <main class="gb-docs__main">
+      <header style="padding:1rem 0 1.5rem">
+        <h1 style="margin:0 0 .4rem">Components</h1>
+        <p class="gb-muted" style="margin:0">Every component is one standalone HTML file. Live preview on top, copy-paste source below. Try the theme switcher in the navbar.</p>
+      </header>
+
+      <!-- CARD -->
+      <section id="card" class="gb-docs__section">
+        <h2>Card</h2>
+        <p class="gb-muted">Pico styles <code>&lt;article&gt;</code> as a card — no classes needed. (Optional <code>gb-card-hover</code> adds a lift on hover.)</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <article style="max-width:22rem">
+              <header style="display:flex;align-items:center;gap:.5rem">
+                <svg class="gb-icon" style="color:var(--gb-accent)" aria-hidden="true"><use href="/core/icons.svg#icon-star"></use></svg>
+                <strong>Card title</strong>
+              </header>
+              <p class="gb-muted" style="margin:.5rem 0 1rem">A small elevated surface for short content.</p>
+              <a href="#" role="button">Action</a>
+            </article>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;article&gt;
+  &lt;header&gt;&lt;strong&gt;Card title&lt;/strong&gt;&lt;/header&gt;
+  &lt;p&gt;A small elevated surface.&lt;/p&gt;
+  &lt;footer&gt;&lt;a href="#" role="button"&gt;Action&lt;/a&gt;&lt;/footer&gt;
+&lt;/article&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUTTONS -->
+      <section id="buttons" class="gb-docs__section">
+        <h2>Buttons</h2>
+        <p class="gb-muted">Native Pico <code>&lt;button&gt;</code> — primary by default. Use <code>.secondary</code>, <code>.contrast</code>, <code>.outline</code>. No Gearbox classes.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-cluster">
+            <button>Primary</button>
+            <button class="secondary">Secondary</button>
+            <button class="contrast">Contrast</button>
+            <button class="outline">Outline</button>
+            <button disabled>Disabled</button>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;button&gt;Primary&lt;/button&gt;
+&lt;button class="secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="contrast"&gt;Contrast&lt;/button&gt;
+&lt;button class="outline"&gt;Outline&lt;/button&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- BADGE -->
+      <section id="badge" class="gb-docs__section">
+        <h2>Badge</h2>
+        <p class="gb-muted">A small pill for counts and statuses.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-cluster">
+            <span class="gb-badge">New</span>
+            <span class="gb-tag">v0.1.0</span>
+            <span class="gb-tag"><svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-bolt"></use></svg> Fast</span>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;span class="gb-badge"&gt;New&lt;/span&gt;
+&lt;span class="gb-tag"&gt;v0.1.0&lt;/span&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM GROUP -->
+      <section id="form-group" class="gb-docs__section">
+        <h2>Form group</h2>
+        <p class="gb-muted">Label, input, and helper text. Inputs are native Pico elements, re-themed by tokens.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <form @submit.prevent style="max-width:24rem">
+              <label for="ex-email">Email</label>
+              <input id="ex-email" type="email" placeholder="you@example.com">
+              <small class="gb-muted">We'll never share your email.</small>
+              <button type="submit" style="margin-top:.75rem">Save</button>
+            </form>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;form&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" type="email" placeholder="you@example.com"&gt;
+  &lt;small class="gb-muted"&gt;We'll never share your email.&lt;/small&gt;
+&lt;/form&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABS -->
+      <section id="tabs" class="gb-docs__section">
+        <h2>Tabs</h2>
+        <p class="gb-muted">Client-side tabs with Alpine <code>x-data</code>.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div x-data="{ tab: 'one' }" style="max-width:26rem">
+              <div class="gb-tabs">
+                <button @click="tab='one'" :class="{ active: tab==='one' }">Overview</button>
+                <button @click="tab='two'" :class="{ active: tab==='two' }">Details</button>
+              </div>
+              <div class="gb-tabpanel">
+                <p x-show="tab==='one'" class="gb-muted">Overview content.</p>
+                <p x-show="tab==='two'" class="gb-muted" x-cloak>Details content.</p>
+              </div>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div x-data="{ tab: 'one' }"&gt;
+  &lt;div class="gb-tabs"&gt;
+    &lt;button @click="tab='one'" :class="{ active: tab==='one' }"&gt;Overview&lt;/button&gt;
+    &lt;button @click="tab='two'" :class="{ active: tab==='two' }"&gt;Details&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="gb-tabpanel"&gt;
+    &lt;p x-show="tab==='one'"&gt;Overview content.&lt;/p&gt;
+    &lt;p x-show="tab==='two'" x-cloak&gt;Details content.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- DROPDOWN -->
+      <section id="dropdown" class="gb-docs__section">
+        <h2>Dropdown</h2>
+        <p class="gb-muted">A menu that closes on outside click.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div x-data="{ open:false }" style="position:relative;display:inline-block">
+              <button class="outline" @click="open=!open" @click.outside="open=false">Menu ▾</button>
+              <ul class="gb-menu" x-show="open" x-cloak>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div x-data="{ open:false }" style="position:relative"&gt;
+  &lt;button @click="open=!open" @click.outside="open=false"&gt;Menu ▾&lt;/button&gt;
+  &lt;ul class="gb-menu" x-show="open" x-cloak&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Profile&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Settings&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL -->
+      <section id="modal" class="gb-docs__section">
+        <h2>Modal</h2>
+        <p class="gb-muted">An Alpine-toggled overlay, teleported to <code>&lt;body&gt;</code> so it escapes any stacking context.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div x-data="{ open:false }">
+              <button @click="open=true">Open modal</button>
+              <template x-teleport="body">
+                <div class="gb-overlay" x-show="open" x-cloak @click.self="open=false">
+                  <article>
+                    <header><strong>Modal title</strong></header>
+                    <p class="gb-muted">Body content goes here. Click the backdrop or close.</p>
+                    <footer style="text-align:right">
+                      <button class="outline" @click="open=false">Close</button>
+                    </footer>
+                  </article>
+                </div>
+              </template>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div x-data="{ open:false }"&gt;
+  &lt;button @click="open=true"&gt;Open modal&lt;/button&gt;
+  &lt;template x-teleport="body"&gt;
+    &lt;div class="gb-overlay" x-show="open" x-cloak @click.self="open=false"&gt;
+      &lt;article&gt;
+        &lt;header&gt;&lt;strong&gt;Modal title&lt;/strong&gt;&lt;/header&gt;
+        &lt;p&gt;Body content.&lt;/p&gt;
+        &lt;footer&gt;&lt;button @click="open=false"&gt;Close&lt;/button&gt;&lt;/footer&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/template&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOAST -->
+      <section id="toast" class="gb-docs__section">
+        <h2>Toast</h2>
+        <p class="gb-muted">An auto-dismissing notification (Alpine timer).</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div x-data="{ show:false }">
+              <button @click="show=true; setTimeout(()=>show=false,3000)">Show toast</button>
+              <template x-teleport="body">
+                <div class="gb-toast" x-show="show" x-cloak
+                     x-transition.opacity>
+                  <strong>Saved</strong>
+                  <div class="gb-muted">Your changes were saved.</div>
+                </div>
+              </template>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div x-data="{ show:true }" x-init="setTimeout(()=&gt;show=false,3000)"&gt;
+  &lt;div class="gb-toast" x-show="show" x-transition.opacity&gt;
+    &lt;strong&gt;Saved&lt;/strong&gt;
+    &lt;div class="gb-muted"&gt;Your changes were saved.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA TABLE -->
+      <section id="data-table" class="gb-docs__section">
+        <h2>Data table</h2>
+        <p class="gb-muted">Static markup shown here; the snippet shows the server-driven version where HTMX loads rows and sortable headers swap the table from your endpoint.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <table style="margin:0">
+              <thead>
+                <tr><th>Name</th><th>Age</th><th>Location</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ada Lovelace</td><td>36</td><td>London</td></tr>
+                <tr><td>Alan Turing</td><td>41</td><td>Manchester</td></tr>
+                <tr><td>Grace Hopper</td><td>85</td><td>Arlington</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;&lt;a hx-get="/users?sort=name" hx-target="closest table" hx-swap="outerHTML"&gt;Name&lt;/a&gt;&lt;/th&gt;
+      &lt;th&gt;&lt;a hx-get="/users?sort=age"  hx-target="closest table" hx-swap="outerHTML"&gt;Age&lt;/a&gt;&lt;/th&gt;
+      &lt;th&gt;Location&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;!-- Server returns the &lt;tr&gt; rows for this endpoint --&gt;
+  &lt;tbody hx-get="/users/rows" hx-trigger="load"&gt;&lt;/tbody&gt;
+&lt;/table&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV -->
+      <section id="nav" class="gb-docs__section">
+        <h2>Navbar</h2>
+        <p class="gb-muted">The bar at the top of this page. Sticky, frosted, responsive, with a self-wiring theme switcher (<code>data-gb-theme</code>).</p>
+        <div class="gb-example gb-codecard" x-data="{ copied:false }">
+          <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+          <pre class="gb-code" x-ref="c">&lt;nav class="gb-nav" x-data="{ open:false }"&gt;
+  &lt;div class="gb-nav__inner"&gt;
+    &lt;a class="gb-brand" href="/"&gt;GearboxUI&lt;/a&gt;
+    &lt;button class="gb-nav__toggle" @click="open=!open"&gt;☰&lt;/button&gt;
+    &lt;div class="gb-nav__links" x-show="open || window.innerWidth &gt; 832" x-cloak&gt;
+      &lt;a href="/"&gt;Home&lt;/a&gt;
+      &lt;a href="/docs"&gt;Components&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class="gb-nav__actions"&gt;
+      &lt;select data-gb-theme&gt;
+        &lt;option value="default"&gt;Default&lt;/option&gt;
+        &lt;option value="glass"&gt;Glass&lt;/option&gt;
+        &lt;option value="night"&gt;Night&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+        </div>
+      </section>
+
+      <!-- BREADCRUMB -->
+      <section id="breadcrumb" class="gb-docs__section">
+        <h2>Breadcrumb</h2>
+        <p class="gb-muted">Pico styles <code>nav[aria-label="breadcrumb"]</code> natively — zero CSS.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <nav aria-label="breadcrumb">
+              <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/docs/components/">Components</a></li>
+                <li>Breadcrumb</li>
+              </ul>
+            </nav>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;nav aria-label="breadcrumb"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/docs/components/"&gt;Components&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;Breadcrumb&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGINATION -->
+      <section id="pagination" class="gb-docs__section">
+        <h2>Pagination</h2>
+        <p class="gb-muted">Add <code>hx-get</code> to each link to make paging server-driven.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview" x-data="{ page:1, last:12, pages:[1,2,3,'…',12] }">
+            <nav aria-label="Pagination">
+              <ul class="gb-pagination">
+                <li><a href="#" @click.prevent="page=Math.max(1,page-1)" :class="{'is-disabled':page===1}" aria-label="Previous"><svg class="gb-icon"><use href="/core/icons.svg#icon-chevron-left"></use></svg></a></li>
+                <template x-for="p in pages" :key="p">
+                  <li>
+                    <a x-show="p!=='…'" href="#" @click.prevent="page=p" :class="{'is-active': page===p}" x-text="p"></a>
+                    <span x-show="p==='…'">…</span>
+                  </li>
+                </template>
+                <li><a href="#" @click.prevent="page=Math.min(last,page+1)" :class="{'is-disabled':page===last}" aria-label="Next"><svg class="gb-icon"><use href="/core/icons.svg#icon-chevron-right"></use></svg></a></li>
+              </ul>
+            </nav>
+            <p class="gb-muted" style="margin:.6rem 0 0" x-text="'Showing page '+page"></p>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;ul class="gb-pagination"&gt;
+  &lt;li&gt;&lt;a class="is-active" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span&gt;…&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="#"&gt;12&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCORDION -->
+      <section id="accordion" class="gb-docs__section">
+        <h2>Accordion</h2>
+        <p class="gb-muted">Native <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>, styled by Pico. No JavaScript.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <details open>
+              <summary>What is Gearbox-UI?</summary>
+              <p class="gb-muted">A backend-first kit: Pico styling, HTMX interactivity, Alpine local state.</p>
+            </details>
+            <details>
+              <summary>Do I need a build step?</summary>
+              <p class="gb-muted">No — link the CSS and JS, copy a component, ship it.</p>
+            </details>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;details open&gt;
+  &lt;summary&gt;What is Gearbox-UI?&lt;/summary&gt;
+  &lt;p&gt;A backend-first kit.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details&gt;
+  &lt;summary&gt;Do I need a build step?&lt;/summary&gt;
+  &lt;p&gt;No.&lt;/p&gt;
+&lt;/details&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALERT -->
+      <section id="alert" class="gb-docs__section">
+        <h2>Alert</h2>
+        <p class="gb-muted">Coloured callout. Variants: <code>gb-alert--info | success | warning | danger</code>. Dismissible via Alpine.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-stack"
+               x-data="{
+                 toasts: [], seq: 0,
+                 icon: { success:'check', danger:'warning', warning:'warning', info:'info' },
+                 push(variant, title, msg) {
+                   const id = ++this.seq;
+                   this.toasts.push({ id, variant, title, msg });
+                   setTimeout(() => this.dismiss(id), 4000);
+                 },
+                 dismiss(id) { this.toasts = this.toasts.filter(t => t.id !== id); }
+               }">
+            <!-- Trigger buttons: alerts slide in at the bottom-right, like toasts -->
+            <div class="gb-cluster">
+              <button class="outline" @click="push('success','Changes saved','Your profile was updated.')">Trigger success</button>
+              <button class="outline" @click="push('danger','Couldn\'t connect','Check your network and retry.')">Trigger error</button>
+              <button class="outline" @click="push('info','Heads up','A new version is available.')">Trigger info</button>
+            </div>
+
+            <!-- Bottom-right stack, teleported to <body> so it floats over the page -->
+            <template x-teleport="body">
+              <div class="gb-toast-stack">
+                <template x-for="t in toasts" :key="t.id">
+                  <div class="gb-alert" :class="'gb-alert--' + t.variant" role="alert"
+                       x-transition.duration.250ms>
+                    <svg class="gb-alert__icon" aria-hidden="true"><use :href="'/core/icons.svg#icon-' + icon[t.variant]"></use></svg>
+                    <div class="gb-alert__body"><strong x-text="t.title"></strong><p class="gb-muted" style="margin:.15rem 0 0" x-text="t.msg"></p></div>
+                    <button class="gb-alert__close" @click="dismiss(t.id)" aria-label="Dismiss"><svg class="gb-icon"><use href="/core/icons.svg#icon-x"></use></svg></button>
+                  </div>
+                </template>
+              </div>
+            </template>
+
+            <p class="gb-muted" style="margin:0">…or drop one inline:</p>
+            <div class="gb-alert gb-alert--success" role="alert">
+              <svg class="gb-alert__icon" aria-hidden="true"><use href="/core/icons.svg#icon-check"></use></svg>
+              <div class="gb-alert__body"><strong>Changes saved</strong><p class="gb-muted" style="margin:.15rem 0 0">Your profile was updated.</p></div>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div class="gb-alert gb-alert--success" role="alert"
+     x-data="{ show:true }" x-show="show"&gt;
+  &lt;svg class="gb-alert__icon"&gt;&lt;use href="…#icon-check"&gt;&lt;/use&gt;&lt;/svg&gt;
+  &lt;div class="gb-alert__body"&gt;&lt;strong&gt;Changes saved&lt;/strong&gt;&lt;/div&gt;
+  &lt;button class="gb-alert__close" @click="show=false"&gt;✕&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVATAR -->
+      <section id="avatar" class="gb-docs__section">
+        <h2>Avatar</h2>
+        <p class="gb-muted">Image or initials. Sizes <code>gb-avatar--sm | lg</code>; stack in <code>gb-avatar-group</code>.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div class="gb-cluster">
+              <span class="gb-avatar gb-avatar--lg"><img src="https://i.pravatar.cc/96?img=12" alt="Ada"></span>
+              <span class="gb-avatar">AL</span>
+              <span class="gb-avatar gb-avatar--sm"><svg class="gb-icon"><use href="/core/icons.svg#icon-user"></use></svg></span>
+              <span class="gb-avatar-group" aria-label="collaborators">
+                <span class="gb-avatar">AL</span><span class="gb-avatar">BT</span><span class="gb-avatar">GH</span><span class="gb-avatar">+5</span>
+              </span>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;span class="gb-avatar gb-avatar--lg"&gt;&lt;img src="…" alt="Ada"&gt;&lt;/span&gt;
+&lt;span class="gb-avatar"&gt;AL&lt;/span&gt;
+&lt;span class="gb-avatar-group"&gt;
+  &lt;span class="gb-avatar"&gt;AL&lt;/span&gt;&lt;span class="gb-avatar"&gt;BT&lt;/span&gt;
+&lt;/span&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLTIP -->
+      <section id="tooltip" class="gb-docs__section">
+        <h2>Tooltip</h2>
+        <p class="gb-muted">Pico's native <code>data-tooltip</code> with optional <code>data-placement</code>. No JavaScript.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-cluster">
+            <button class="outline" data-tooltip="Saved to your account" data-placement="top">Top</button>
+            <button class="outline" data-tooltip="On the right" data-placement="right">Right</button>
+            <span data-tooltip="Even on plain text" style="border-bottom:1px dotted var(--gb-muted)">Hover text</span>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;button data-tooltip="Saved to your account" data-placement="top"&gt;
+  Hover me
+&lt;/button&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress" class="gb-docs__section">
+        <h2>Progress</h2>
+        <p class="gb-muted">Native <code>&lt;progress&gt;</code>, styled by Pico. Omit <code>value</code> for an indeterminate bar.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-stack" style="max-width:24rem">
+            <progress value="68" max="100"></progress>
+            <progress></progress>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;progress value="68" max="100"&gt;&lt;/progress&gt;
+&lt;progress&gt;&lt;/progress&gt; &lt;!-- indeterminate --&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPINNER -->
+      <section id="spinner" class="gb-docs__section">
+        <h2>Spinner</h2>
+        <p class="gb-muted">Pure-CSS loader; give it <code>class="htmx-indicator"</code> to show only during an HTMX request.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview gb-cluster">
+            <span class="gb-spinner" role="status" aria-label="Loading"></span>
+            <span class="gb-spinner gb-spinner--lg" role="status" aria-label="Loading"></span>
+            <button aria-busy="true">Loading…</button>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;span class="gb-spinner" role="status" aria-label="Loading"&gt;&lt;/span&gt;
+&lt;button aria-busy="true"&gt;Loading…&lt;/button&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUTTON GROUP -->
+      <section id="button-group" class="gb-docs__section">
+        <h2>Button group</h2>
+        <p class="gb-muted">Pico joins buttons in <code>role="group"</code> into a segmented control.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div role="group">
+              <button class="secondary">Day</button>
+              <button class="secondary">Week</button>
+              <button>Month</button>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div role="group"&gt;
+  &lt;button class="secondary"&gt;Day&lt;/button&gt;
+  &lt;button class="secondary"&gt;Week&lt;/button&gt;
+  &lt;button&gt;Month&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SWITCH -->
+      <section id="switch" class="gb-docs__section">
+        <h2>Switch</h2>
+        <p class="gb-muted">A checkbox with <code>role="switch"</code> renders as a toggle. No CSS.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <label><input type="checkbox" role="switch" checked> Enable notifications</label>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;label&gt;
+  &lt;input type="checkbox" role="switch" checked&gt; Enable notifications
+&lt;/label&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSWORD TOGGLE -->
+      <section id="password" class="gb-docs__section">
+        <h2>Password toggle</h2>
+        <p class="gb-muted">Alpine flips the input type and swaps the eye icon.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview">
+            <div x-data="{ show:false }" style="position:relative;max-width:22rem">
+              <input :type="show ? 'text' : 'password'" value="hunter2" style="padding-right:2.6rem;margin-bottom:0">
+              <button @click="show=!show" :aria-label="show?'Hide':'Show'" style="position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;width:auto;cursor:pointer;color:var(--gb-muted)">
+                <svg class="gb-icon" x-show="!show"><use href="/core/icons.svg#icon-eye"></use></svg>
+                <svg class="gb-icon" x-show="show" x-cloak><use href="/core/icons.svg#icon-eye-off"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div x-data="{ show:false }" style="position:relative"&gt;
+  &lt;input :type="show ? 'text' : 'password'"&gt;
+  &lt;button @click="show=!show"&gt;👁&lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVE SEARCH (HTMX) -->
+      <section id="search" class="gb-docs__section">
+        <h2>Active search <span class="gb-tag">HTMX</span></h2>
+        <p class="gb-muted">Fires as you type and swaps in results. <em>Simulated client-side here</em> — the snippet below is the real server-driven version.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview"
+               x-data="{
+                 q: '',
+                 people: [
+                   { n:'Ada Lovelace', c:'London' }, { n:'Alan Turing', c:'Manchester' },
+                   { n:'Grace Hopper', c:'Arlington' }, { n:'Katherine Johnson', c:'Hampton' },
+                   { n:'Linus Torvalds', c:'Helsinki' }, { n:'Margaret Hamilton', c:'Paoli' }
+                 ],
+                 get results() { return this.people.filter(p => p.n.toLowerCase().includes(this.q.toLowerCase())); }
+               }">
+            <input type="search" placeholder="Start typing a name…" aria-label="Search users" x-model="q">
+            <div class="gb-stack" style="margin-top:.85rem">
+              <template x-for="p in results" :key="p.n">
+                <article><span x-text="p.n"></span> <span class="gb-muted" x-text="'· ' + p.c"></span></article>
+              </template>
+              <p class="gb-muted" x-show="results.length === 0">No matches for “<span x-text="q"></span>”.</p>
+            </div>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;input type="search" name="q" placeholder="Search users…"
+  hx-get="/search"
+  hx-trigger="input changed delay:400ms, search"
+  hx-target="#results" hx-indicator="#spin"&gt;
+&lt;span id="spin" class="gb-spinner htmx-indicator"&gt;&lt;/span&gt;
+&lt;div id="results"&gt;&lt;!-- server returns &lt;article&gt; rows --&gt;&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- INLINE EDIT (HTMX) -->
+      <section id="inline-edit" class="gb-docs__section">
+        <h2>Click to edit <span class="gb-tag">HTMX</span></h2>
+        <p class="gb-muted">Swaps a read-only view for an edit form and back. <em>Simulated here</em>; the snippet shows the HTMX version that targets itself.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview" x-data="{ editing:false, name:'Ada Lovelace', draft:'' }">
+            <article x-show="!editing">
+              <div class="gb-cluster" style="justify-content:space-between">
+                <div><strong>Display name</strong><div class="gb-muted" x-text="name"></div></div>
+                <button class="outline" @click="draft=name; editing=true"><svg class="gb-icon"><use href="/core/icons.svg#icon-edit"></use></svg> Edit</button>
+              </div>
+            </article>
+            <article x-show="editing" x-cloak>
+              <form @submit.prevent="name=draft.trim()||name; editing=false">
+                <input x-model="draft" aria-label="Display name" style="margin-bottom:.6rem">
+                <div class="gb-cluster">
+                  <button type="submit">Save</button>
+                  <button class="outline" type="button" @click="editing=false">Cancel</button>
+                </div>
+              </form>
+            </article>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;div hx-target="this" hx-swap="outerHTML"&gt;
+  &lt;strong&gt;Ada Lovelace&lt;/strong&gt;
+  &lt;button hx-get="/profile/edit"&gt;Edit&lt;/button&gt;
+&lt;/div&gt;
+&lt;!-- /profile/edit returns a &lt;form hx-put="/profile"&gt; --&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOAD MORE (HTMX) -->
+      <section id="load-more" class="gb-docs__section">
+        <h2>Load more <span class="gb-tag">HTMX</span></h2>
+        <p class="gb-muted">Appends the next page, then stops when done. <em>Simulated here</em>; the snippet swaps the trigger to <code>revealed</code> for infinite scroll.</p>
+        <div class="gb-example" x-data="{ copied:false }">
+          <div class="gb-example__preview" x-data="{ items:[1,2,3], loadMore(){ const n=this.items.length; for(let i=1;i<=3 && this.items.length<12;i++) this.items.push(n+i); } }">
+            <div class="gb-stack">
+              <template x-for="i in items" :key="i"><article x-text="'Item ' + i"></article></template>
+            </div>
+            <button class="outline" style="margin-top:.75rem" @click="loadMore()" x-show="items.length < 12">Load more</button>
+            <p class="gb-muted" style="margin:.75rem 0 0" x-show="items.length >= 12" x-cloak>That’s everything.</p>
+          </div>
+          <div class="gb-example__code gb-codecard">
+            <button class="gb-copy" @click="navigator.clipboard.writeText($refs.c.innerText); copied=true; setTimeout(()=>copied=false,1200)"><span x-text="copied?'Copied!':'Copy'"></span></button>
+            <pre class="gb-code" x-ref="c">&lt;ul id="feed"&gt;…&lt;/ul&gt;
+&lt;button hx-get="/feed?page=2"
+  hx-target="#feed" hx-swap="beforeend"
+  hx-on::after-request="this.remove()"&gt;Load more&lt;/button&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pointer to the docs for guides -->
+      <section class="gb-docs__section" style="border-bottom:0">
+        <article class="gb-cluster" style="justify-content:space-between">
+          <div>
+            <strong>Looking for install &amp; theming?</strong>
+            <p class="gb-muted" style="margin:.25rem 0 0">Getting started, the five distributions, and the theming guide live in the docs.</p>
+          </div>
+          <a role="button" href="/docs/">Read the docs</a>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="gb-footer">
+    <div class="gb-container gb-footer__inner">
+      <span class="gb-brand">
+        <img src="/Logo-mark.png" alt="">
+        GearboxUI
+      </span>
+      <small class="gb-muted">© 2026 Gearbox-UI · MIT</small>
+    </div>
+  </footer>
+
+</body>
+</html>

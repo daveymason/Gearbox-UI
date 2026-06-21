@@ -1,0 +1,14 @@
+<!-- Load more — HTMX appends the next page of <article> items, then removes the button.
+     Swap the trigger to hx-trigger="revealed" for infinite scroll. -->
+<div>
+  <div id="feed" class="gb-stack">
+    <article>Item 1</article>
+    <article>Item 2</article>
+    <article>Item 3</article>
+  </div>
+  <button class="outline" style="margin-top:.75rem"
+          hx-get="/feed?page=2" hx-target="#feed" hx-swap="beforeend"
+          hx-on::after-request="this.remove()">
+    Load more
+  </button>
+</div>

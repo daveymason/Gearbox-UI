@@ -1,0 +1,8 @@
+/* Docs-only tweaks. The layout (.gb-docs, .gb-nav, .gb-example, …) lives in
+   core/gearbox.css so the showcase and the starter landing page share one system. */
+
+/* Smooth in-page jumps from the sidebar / nav anchors. */
+html { scroll-behavior: smooth; }
+
+/* Keep code blocks inside example panels from overflowing on small screens. */
+.gb-example__code .gb-code { max-width: 100%; }

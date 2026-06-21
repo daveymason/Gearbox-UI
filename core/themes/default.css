@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Default theme — "Rails & Turbo"
+   Light surface, Rails red primary with a Turbo-yellow accent.
+   Only re-declares the Gearbox tokens; gearbox.css maps them onto Pico.
+   ========================================================================== */
+:root {
+  --gb-bg:          #ffffff;
+  --gb-bg-2:        #f7f8fa;
+  --gb-surface:     #ffffff;
+  --gb-surface-2:   #f2f4f7;
+  --gb-surface-blur: none;
+
+  --gb-text:        #14181f;
+  --gb-muted:       #5b6573;
+  --gb-heading:     #0f1420;
+
+  --gb-border:        #e4e7ec;
+  --gb-border-strong: #d3d8e0;
+
+  --gb-accent:        #e23b2a;   /* Rails red */
+  --gb-accent-strong: #c12c1c;
+  --gb-accent-soft:   rgba(226, 59, 42, 0.10);
+  --gb-accent-2:      #f6b600;   /* Turbo yellow */
+  --gb-on-accent:     #ffffff;
+}
+
+/* A touch of brand energy on the hero eyebrow and primary button gradient */
+.gb-btn-primary { background: linear-gradient(180deg, var(--gb-accent), var(--gb-accent-strong)); }

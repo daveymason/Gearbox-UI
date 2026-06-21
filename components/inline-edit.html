@@ -1,0 +1,19 @@
+<!-- Click-to-edit — HTMX swaps a read-only <article> for an edit form and back.
+     GET  /profile/edit  → returns the <form>
+     PUT  /profile       → returns the read-only view -->
+<div hx-target="this" hx-swap="outerHTML">
+  <article>
+    <div class="gb-cluster" style="justify-content:space-between">
+      <div><strong>Display name</strong><div class="gb-muted">Ada Lovelace</div></div>
+      <button class="outline" hx-get="/profile/edit">Edit</button>
+    </div>
+  </article>
+
+  <!-- The server returns this for GET /profile/edit:
+  <form hx-put="/profile" hx-target="this" hx-swap="outerHTML">
+    <input name="name" value="Ada Lovelace">
+    <button type="submit">Save</button>
+    <button class="secondary" hx-get="/profile">Cancel</button>
+  </form>
+  -->
+</div>

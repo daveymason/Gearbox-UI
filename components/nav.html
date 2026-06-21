@@ -1,0 +1,35 @@
+<!-- ===========================================================================
+  Nav — top navigation bar
+  • Sticky, frosted, responsive (collapses to a toggle under ~52rem).
+  • Mobile open/close is Alpine local state (x-data).
+  • The theme <select> carries `data-gb-theme`; gearbox.js wires it automatically
+    (persists choice + swaps the active theme stylesheet). No inline script here.
+  Copy/paste into any Pico + HTMX + Alpine page.
+=========================================================================== -->
+<nav class="gb-nav" x-data="{ open: false }">
+  <div class="gb-nav__inner">
+    <a class="gb-brand" href="/">
+      <img src="/Logo-mark.png" alt="Gearbox-UI">
+      <span>Gearbox<span style="color:var(--gb-accent)">UI</span></span>
+    </a>
+
+    <button class="gb-nav__toggle" @click="open = !open" aria-label="Toggle menu" :aria-expanded="open">
+      <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-menu"></use></svg>
+    </button>
+
+    <div class="gb-nav__links" :class="{ 'is-open': open }" x-show="open || window.innerWidth > 832" x-cloak>
+      <a href="/">Home</a>
+      <a href="/docs/components/">Components</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="gb-nav__actions">
+      <select data-gb-theme aria-label="Select theme">
+        <option value="default">Default</option>
+        <option value="glass">Glass</option>
+        <option value="night">Night</option>
+      </select>
+    </div>
+  </div>
+</nav>

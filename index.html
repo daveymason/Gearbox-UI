@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gearbox-UI — backend-first components, no build step</title>
+  <meta name="description" content="A minimal, backend-first UI toolkit. Pico.css for styling, HTMX for server interactivity, Alpine.js for local state. Copy-paste components, shipped five ways.">
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2.*/css/pico.min.css">
+  <link rel="stylesheet" href="/core/gearbox.css">
+  <script type="module" src="/core/gearbox.js"></script>
+</head>
+<body>
+
+  <!-- ===================== NAV (inlined for instant first paint) ===================== -->
+  <nav class="gb-nav" x-data="{ open: false }">
+    <div class="gb-nav__inner">
+      <a class="gb-brand" href="/">
+        <img src="/Logo-mark.png" alt="Gearbox-UI">
+        <span>Gearbox<span style="color:var(--gb-accent)">UI</span></span>
+      </a>
+      <button class="gb-nav__toggle" @click="open = !open" aria-label="Toggle menu" :aria-expanded="open">
+        <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-menu"></use></svg>
+      </button>
+      <div class="gb-nav__links" x-show="open || window.innerWidth > 832" x-cloak>
+        <a href="/" aria-current="page">Home</a>
+        <a href="/docs/components/">Components</a>
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="gb-nav__actions">
+        <select data-gb-theme aria-label="Select theme">
+          <option value="default">Default</option>
+          <option value="glass">Glass</option>
+          <option value="night">Night</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="gb-hero">
+    <div class="gb-container">
+      <span class="gb-hero__eyebrow">
+        <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-bolt"></use></svg>
+        Pico · HTMX · Alpine — no bundler
+      </span>
+      <h1>Beautiful UI your<br>backend can own.</h1>
+      <p class="gb-hero__lead">
+        Plain, readable HTML components styled with Pico, made interactive with HTMX and
+        Alpine. Copy-paste them, or install via npm, RubyGems, Maven, Cargo, or a starter repo.
+      </p>
+      <div class="gb-hero__cta">
+        <a class="gb-btn gb-btn-primary gb-btn-lg" href="/docs/components/">
+          Browse components
+          <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-chevron-right"></use></svg>
+        </a>
+        <a class="gb-btn gb-btn-ghost gb-btn-lg" href="https://github.com/" target="_blank" rel="noopener">
+          <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-github"></use></svg>
+          Star on GitHub
+        </a>
+      </div>
+
+      <!-- Install snippet, front and centre -->
+      <div class="gb-codecard" style="max-width:38rem;margin:2.5rem auto 0;text-align:left;"
+           x-data="{ copied:false }">
+        <button class="gb-copy" @click="navigator.clipboard.writeText($refs.code.innerText); copied=true; setTimeout(()=>copied=false,1200)">
+          <span x-text="copied ? 'Copied!' : 'Copy'"></span>
+        </button>
+        <pre class="gb-code" x-ref="code">&lt;link rel="stylesheet" href="https://unpkg.com/gearbox-ui/dist/gearbox.css"&gt;
+&lt;script type="module" src="https://unpkg.com/gearbox-ui/dist/gearbox.js"&gt;&lt;/script&gt;</pre>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== FEATURES ===================== -->
+  <section class="gb-section gb-section--alt">
+    <div class="gb-container">
+      <div class="gb-section__head">
+        <h2>Built for people who write servers</h2>
+        <p>No Webpack, no Vite, no megabyte of client state. Just HTML you can read and a server you stay in control of.</p>
+      </div>
+      <div class="gb-grid">
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-layers"></use></svg></span>
+          <h3>Classless base</h3>
+          <p>Pico.css gives semantic HTML a polished look out of the box. Gearbox is a thin, coherent layer on top.</p>
+        </article>
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-server"></use></svg></span>
+          <h3>Server-driven</h3>
+          <p>HTMX <code>hx-*</code> attributes keep rendering on the server. Send HTML, not JSON-plus-a-framework.</p>
+        </article>
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-bolt"></use></svg></span>
+          <h3>Tiny local state</h3>
+          <p>Alpine.js <code>x-data</code> handles the small client moments — toggles, tabs, dropdowns — and nothing more.</p>
+        </article>
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-star"></use></svg></span>
+          <h3>Three themes</h3>
+          <p>Default (Rails red &amp; Turbo yellow), Glass (silver glassmorphism), and Night (a Van Gogh dark sky). Swap via one CSS file.</p>
+        </article>
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-copy"></use></svg></span>
+          <h3>Copy-paste honest</h3>
+          <p>Every component is one standalone, well-commented HTML file. What you see in the docs is what you ship.</p>
+        </article>
+        <article class="gb-feature gb-card-hover">
+          <span class="gb-feature__icon"><svg aria-hidden="true"><use href="/core/icons.svg#icon-external"></use></svg></span>
+          <h3>Shipped five ways</h3>
+          <p>One component source, distributed as npm, a Rails engine gem, a Java WebJar, a Rust crate, and a GitHub template.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LIVE SHOWCASE (powered by the components) ===================== -->
+  <section class="gb-section">
+    <div class="gb-container">
+      <div class="gb-section__head">
+        <h2>This page is built from the kit</h2>
+        <p>Everything below is a real Gearbox component, live. The whole site is the demo.</p>
+      </div>
+
+      <div class="gb-grid-2">
+        <!-- Card -->
+        <article>
+          <header style="display:flex;align-items:center;gap:.5rem;">
+            <svg class="gb-icon" style="color:var(--gb-accent)" aria-hidden="true"><use href="/core/icons.svg#icon-star"></use></svg>
+            <strong>Card</strong>
+            <span class="gb-badge" style="margin-left:auto">New</span>
+          </header>
+          <p class="gb-muted" style="margin:.5rem 0 1rem">An elevated surface for short content. Hover it.</p>
+          <a role="button" href="/docs/components/#card">View component</a>
+        </article>
+
+        <!-- Tabs (Alpine) -->
+        <article x-data="{ tab: 'design' }">
+          <div class="gb-tabs">
+            <button @click="tab='design'" :class="{ active: tab==='design' }">Design</button>
+            <button @click="tab='code'"   :class="{ active: tab==='code' }">Code</button>
+            <button @click="tab='ship'"   :class="{ active: tab==='ship' }">Ship</button>
+          </div>
+          <div class="gb-tabpanel">
+            <p x-show="tab==='design'" class="gb-muted">Coherent tokens, three themes, zero surprises.</p>
+            <p x-show="tab==='code'"   class="gb-muted" x-cloak>Plain HTML with <code>hx-*</code> and <code>x-data</code>.</p>
+            <p x-show="tab==='ship'"   class="gb-muted" x-cloak>Five package targets from one source.</p>
+          </div>
+        </article>
+
+        <!-- Form group -->
+        <article>
+          <form @submit.prevent>
+            <label for="hp-email">Work email</label>
+            <input id="hp-email" type="email" placeholder="you@company.com">
+            <small class="gb-muted">Native Pico inputs, re-themed by the active palette.</small>
+            <button type="submit" style="margin-top:.75rem">Subscribe</button>
+          </form>
+        </article>
+
+        <!-- Dropdown + Modal -->
+        <article>
+          <div class="gb-cluster">
+            <div x-data="{ open:false }" style="position:relative;">
+              <button class="outline" @click="open=!open" @click.outside="open=false">Menu ▾</button>
+              <ul class="gb-menu" x-show="open" x-cloak>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Settings</a></li>
+                <li><a href="#">Sign out</a></li>
+              </ul>
+            </div>
+
+            <div x-data="{ open:false }">
+              <button class="outline" @click="open=true">Open modal</button>
+              <template x-teleport="body">
+                <div class="gb-overlay" x-show="open" x-cloak @click.self="open=false">
+                  <article>
+                    <header><strong>Modal title</strong></header>
+                    <p class="gb-muted">An Alpine-driven overlay. Click the backdrop or close.</p>
+                    <footer style="text-align:right">
+                      <button @click="open=false">Close</button>
+                    </footer>
+                  </article>
+                </div>
+              </template>
+            </div>
+          </div>
+          <p class="gb-muted" style="margin-top:1rem">Dropdown and modal — Alpine local state, no server round-trip.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTALL ===================== -->
+  <section class="gb-section gb-section--alt" id="install">
+    <div class="gb-container">
+      <div class="gb-section__head">
+        <h2>Install your way</h2>
+        <p>The same components, delivered to whatever stack you already run.</p>
+      </div>
+
+      <div class="gb-card" x-data="{ pm: 'cdn' }" style="max-width:46rem;margin-inline:auto;padding:0;overflow:hidden">
+        <div class="gb-tabs" style="padding:0 1.25rem">
+          <button @click="pm='cdn'"  :class="{ active: pm==='cdn' }">CDN</button>
+          <button @click="pm='npm'"  :class="{ active: pm==='npm' }">npm</button>
+          <button @click="pm='ruby'" :class="{ active: pm==='ruby' }">Ruby</button>
+          <button @click="pm='java'" :class="{ active: pm==='java' }">Java</button>
+        </div>
+        <div style="padding:1.25rem">
+          <pre class="gb-code" x-show="pm==='cdn'">&lt;link rel="stylesheet" href="https://unpkg.com/gearbox-ui/dist/gearbox.css"&gt;
+&lt;script type="module" src="https://unpkg.com/gearbox-ui/dist/gearbox.js"&gt;&lt;/script&gt;</pre>
+          <pre class="gb-code" x-show="pm==='npm'" x-cloak>npm install gearbox-ui
+
+import 'gearbox-ui/dist/gearbox.css';
+import 'gearbox-ui/dist/gearbox.js';</pre>
+          <pre class="gb-code" x-show="pm==='ruby'" x-cloak># Gemfile
+gem 'gearbox_ui'
+
+# app/views/...
+&lt;%= render(GearboxUI::Card.new(title: "Hello")) %&gt;</pre>
+          <pre class="gb-code" x-show="pm==='java'" x-cloak>&lt;!-- pom.xml --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.gearboxui&lt;/groupId&gt;
+  &lt;artifactId&gt;gearbox-ui&lt;/artifactId&gt;
+&lt;/dependency&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="gb-section gb-center">
+    <div class="gb-container">
+      <h2>Ready in one file.</h2>
+      <p class="gb-muted" style="max-width:40ch;margin:.5rem auto 1.5rem">
+        Drop in the CSS and JS, copy a component, ship it. No build, no lock-in.
+      </p>
+      <a class="gb-btn gb-btn-primary gb-btn-lg" href="/docs/components/">Explore the components</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="gb-footer">
+    <div class="gb-container gb-footer__inner">
+      <span class="gb-brand">
+        <img src="/Logo-mark.png" alt="">
+        GearboxUI
+      </span>
+      <nav class="gb-cluster">
+        <a href="/docs/components/">Components</a>
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <small class="gb-muted">© 2026 Gearbox-UI · MIT</small>
+    </div>
+  </footer>
+
+</body>
+</html>

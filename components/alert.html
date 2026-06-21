@@ -1,0 +1,12 @@
+<!-- Alert — coloured callout. Variants: gb-alert--info | success | warning | danger.
+     Dismissible via Alpine; drop x-data/x-show and the close button for a static alert. -->
+<div class="gb-alert gb-alert--success" role="alert" x-data="{ show: true }" x-show="show">
+  <svg class="gb-alert__icon" aria-hidden="true"><use href="/core/icons.svg#icon-check"></use></svg>
+  <div class="gb-alert__body">
+    <strong>Changes saved</strong>
+    <p class="gb-muted" style="margin:.15rem 0 0">Your profile was updated successfully.</p>
+  </div>
+  <button class="gb-alert__close" @click="show = false" aria-label="Dismiss">
+    <svg class="gb-icon" aria-hidden="true"><use href="/core/icons.svg#icon-x"></use></svg>
+  </button>
+</div>

@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Gearbox-UI — base layer on top of Pico.css
+   --------------------------------------------------------------------------
+   This file is a thin, coherent design layer. It does three things:
+     1. Defines a single set of design tokens (--gb-*) with a light default.
+     2. Maps those tokens onto the real Pico custom properties so that native
+        Pico elements (buttons, inputs, tables) re-theme along with our own
+        components.
+     3. Provides a small set of readable .gb-* component classes used by the
+        docs, the starter landing page, and copy-paste components.
+
+   Themes live in core/themes/*.css and only override the tokens below.
+   Keep this file framework-agnostic: no build step is required to read it.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens (light default — the "Default" theme baseline)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Surfaces */
+  --gb-bg:          #ffffff;
+  --gb-bg-2:        #f7f8fa;          /* alternating section background */
+  --gb-surface:     #ffffff;          /* cards, nav, menus */
+  --gb-surface-2:   #f2f4f7;          /* insets, code blocks */
+  --gb-surface-blur: none;            /* glass themes set a backdrop-filter */
+
+  /* Text */
+  --gb-text:        #14181f;
+  --gb-muted:       #5b6573;
+  --gb-heading:     var(--gb-text);   /* themes may swap for a gradient */
+
+  /* Lines */
+  --gb-border:      #e4e7ec;
+  --gb-border-strong: #d3d8e0;
+
+  /* Brand — Rails red + Turbo yellow */
+  --gb-accent:        #e23b2a;
+  --gb-accent-strong: #c12c1c;
+  --gb-accent-soft:   rgba(226, 59, 42, 0.10);
+  --gb-accent-2:      #f6b600;
+  --gb-on-accent:     #ffffff;
+
+  /* Shape & depth */
+  --gb-radius:    0.5rem;
+  --gb-radius-lg: 1rem;
+  --gb-radius-pill: 999px;
+  --gb-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+  --gb-shadow:    0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.06);
+  --gb-shadow-lg: 0 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --gb-ring:      0 0 0 3px var(--gb-accent-soft);
+
+  /* Rhythm */
+  --gb-gap: 1rem;
+  --gb-container: 1120px;
+
+  --gb-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --gb-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* --- Map tokens onto Pico so native elements re-theme too ---
+   This also targets [data-theme] so it out-specifies Pico's own light/dark
+   blocks (gearbox.css loads after Pico, so equal specificity → we win). */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --pico-font-family: var(--gb-font);
+  --pico-border-radius: var(--gb-radius);
+  --pico-background-color: var(--gb-bg);
+  --pico-color: var(--gb-text);
+  --pico-muted-color: var(--gb-muted);
+  --pico-muted-border-color: var(--gb-border);
+  --pico-border-color: var(--gb-border);
+  --pico-card-background-color: var(--gb-surface);
+  --pico-card-border-color: var(--gb-border);
+  --pico-card-sectioning-background-color: var(--gb-surface);
+  --pico-form-element-background-color: var(--gb-surface);
+  --pico-form-element-border-color: var(--gb-border-strong);
+  --pico-primary: var(--gb-accent);
+  --pico-primary-hover: var(--gb-accent-strong);
+  --pico-primary-focus: var(--gb-accent-soft);
+  --pico-primary-background: var(--gb-accent);
+  --pico-primary-hover-background: var(--gb-accent-strong);
+  --pico-primary-inverse: var(--gb-on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+body {
+  background: var(--gb-bg);
+  color: var(--gb-text);
+  font-family: var(--gb-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { color: var(--gb-heading); letter-spacing: -0.02em; line-height: 1.15; }
+:focus-visible { outline: none; box-shadow: var(--gb-ring); border-radius: var(--gb-radius); }
+
+.gb-muted { color: var(--gb-muted); }
+.gb-mono  { font-family: var(--gb-mono); }
+[x-cloak] { display: none !important; }
+
+/* Layout helpers ---------------------------------------------------------- */
+.gb-container { max-width: var(--gb-container); margin-inline: auto; padding-inline: 1.25rem; }
+.gb-stack > * + * { margin-top: var(--gb-gap); }
+.gb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.gb-center  { text-align: center; }
+.gb-separator { height: 1px; border: 0; background: var(--gb-border); margin: 2.5rem 0; }
+
+.gb-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.gb-grid-2 { display: grid; gap: 1.5rem; }
+@media (min-width: 52rem) { .gb-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+/* --------------------------------------------------------------------------
+   3. Navbar
+   -------------------------------------------------------------------------- */
+.gb-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--gb-surface) 88%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--gb-border);
+}
+.gb-nav__inner {
+  /* width:100% so we fill the bar even though Pico v2 makes <nav> a flex parent
+     (otherwise .gb-nav__inner shrink-wraps to its content and looks centered). */
+  width: 100%; max-width: var(--gb-container); margin-inline: auto;
+  padding: 0.7rem 1.25rem;
+  display: flex; align-items: center; gap: 1.25rem;
+}
+.gb-brand {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-weight: 700; font-size: 1.05rem; color: var(--gb-text); text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.gb-brand img, .gb-brand svg { height: 1.75rem; width: auto; }
+.gb-brand .gb-badge { font-weight: 600; }
+
+/* Links sit just after the brand on the left; actions are pushed to the right. */
+.gb-nav__links { display: flex; align-items: center; gap: 0.35rem; margin-left: 1.25rem; }
+.gb-nav__links a {
+  --pico-text-decoration: none;
+  padding: 0.4rem 0.7rem; border-radius: var(--gb-radius);
+  color: var(--gb-muted); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+  transition: color .15s ease, background .15s ease;
+}
+.gb-nav__links a:hover { color: var(--gb-text); background: var(--gb-surface-2); }
+.gb-nav__links a[aria-current="page"] { color: var(--gb-accent); }
+
+.gb-nav__actions { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
+.gb-nav__actions select { margin: 0; padding: 0.35rem 1.8rem 0.35rem 0.6rem; font-size: 0.9rem; width: auto; }
+.gb-nav__toggle { display: none; background: none; border: 0; padding: 0.4rem; color: var(--gb-text); width: auto; }
+
+@media (max-width: 52rem) {
+  .gb-nav__toggle { display: inline-flex; margin-left: auto; }
+  .gb-nav__links {
+    position: absolute; left: 0; right: 0; top: 100%;
+    margin-left: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    margin: 0; padding: 0.5rem; background: var(--gb-surface);
+    border-bottom: 1px solid var(--gb-border);
+  }
+  .gb-nav__links a { padding: 0.7rem 0.8rem; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons — OPTIONAL enhancers.
+   Prefer native Pico buttons (<button>, .secondary, .contrast, .outline); they
+   re-theme via the tokens above. Use .gb-btn only when you want the gradient/
+   pill/size variants below (e.g. a marketing CTA).
+   -------------------------------------------------------------------------- */
+.gb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: auto;  /* Pico makes <button> full-width; gb-btn is inline by design */
+  padding: 0.62rem 1.1rem; border-radius: var(--gb-radius);
+  font-weight: 600; font-size: 0.95rem; line-height: 1;
+  text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: transform .12s ease, background .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.gb-btn:active { transform: translateY(1px); }
+.gb-btn-primary { background: var(--gb-accent); color: var(--gb-on-accent); box-shadow: var(--gb-shadow-sm); }
+.gb-btn-primary:hover { background: var(--gb-accent-strong); color: var(--gb-on-accent); }
+.gb-btn-ghost { background: var(--gb-surface); color: var(--gb-text); border-color: var(--gb-border-strong); }
+.gb-btn-ghost:hover { background: var(--gb-surface-2); }
+.gb-btn-lg { padding: 0.8rem 1.4rem; font-size: 1.02rem; }
+
+/* --------------------------------------------------------------------------
+   5. Cards / surfaces — prefer native Pico <article>; .gb-card is an optional
+   enhancer matching the same look (use .gb-card-hover for a lift on hover).
+   -------------------------------------------------------------------------- */
+.gb-card {
+  background: var(--gb-surface);
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius-lg);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--gb-shadow-sm);
+  -webkit-backdrop-filter: var(--gb-surface-blur);
+  backdrop-filter: var(--gb-surface-blur);
+  transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease, border-color .18s ease;
+}
+.gb-card > :first-child { margin-top: 0; }
+.gb-card > :last-child  { margin-bottom: 0; }
+/* Neutralise Pico's striped <header>/<footer> sectioning so a card is ONE
+   coherent surface in every theme (otherwise Pico paints them separately). */
+.gb-card > header, .gb-card > footer {
+  background: transparent; border: 0; margin: 0; padding: 0;
+}
+.gb-card > header { margin-bottom: 0.75rem; }
+.gb-card > footer { margin-top: 1rem; }
+.gb-card-hover:hover { transform: translateY(-3px); box-shadow: var(--gb-shadow-lg); border-color: var(--gb-border-strong); }
+
+/* Feature tile used on the landing page */
+.gb-feature { padding: 1.4rem; }
+.gb-feature .gb-feature__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.6rem; height: 2.6rem; border-radius: var(--gb-radius);
+  background: var(--gb-accent-soft); color: var(--gb-accent); margin-bottom: 0.9rem;
+}
+.gb-feature .gb-feature__icon svg { width: 1.4rem; height: 1.4rem; }
+.gb-feature h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+.gb-feature p { margin: 0; color: var(--gb-muted); font-size: 0.95rem; }
+
+/* --------------------------------------------------------------------------
+   6. Hero & sections
+   -------------------------------------------------------------------------- */
+.gb-hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem); text-align: center; }
+.gb-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.3rem 0.8rem; border-radius: var(--gb-radius-pill);
+  background: var(--gb-accent-soft); color: var(--gb-accent);
+  font-size: 0.82rem; font-weight: 600; margin-bottom: 1.25rem;
+}
+.gb-hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); margin: 0 0 1rem; }
+.gb-hero__lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--gb-muted); max-width: 42ch; margin: 0 auto 1.8rem; }
+.gb-hero__cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+
+.gb-section { padding: clamp(3rem, 7vw, 5rem) 0; }
+.gb-section--alt { background: var(--gb-bg-2); border-block: 1px solid var(--gb-border); }
+.gb-section__head { text-align: center; max-width: 46ch; margin: 0 auto 2.5rem; }
+.gb-section__head h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 0.6rem; }
+.gb-section__head p { color: var(--gb-muted); margin: 0; font-size: 1.05rem; }
+
+/* --------------------------------------------------------------------------
+   7. Code blocks & inline tokens
+   -------------------------------------------------------------------------- */
+.gb-code {
+  background: var(--gb-surface-2); border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius); padding: 1rem 1.1rem; margin: 0;
+  font-family: var(--gb-mono); font-size: 0.86rem; line-height: 1.6;
+  color: var(--gb-text); overflow-x: auto; white-space: pre;
+}
+.gb-codecard { position: relative; }
+.gb-codecard .gb-copy {
+  position: absolute; top: 0.6rem; right: 0.6rem;
+  padding: 0.25rem 0.55rem; font-size: 0.78rem; width: auto;
+  background: var(--gb-surface); border: 1px solid var(--gb-border); border-radius: var(--gb-radius);
+  color: var(--gb-muted); cursor: pointer;
+}
+.gb-codecard .gb-copy:hover { color: var(--gb-text); }
+
+/* --------------------------------------------------------------------------
+   8. Badges, tags, icons
+   -------------------------------------------------------------------------- */
+.gb-badge, .badge {
+  display: inline-flex; align-items: center;
+  padding: 0.15rem 0.55rem; border-radius: var(--gb-radius-pill);
+  font-size: 0.75rem; font-weight: 700; line-height: 1.4;
+  background: var(--gb-accent-2); color: #1a1300;
+}
+.gb-tag {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.2rem 0.6rem; border-radius: var(--gb-radius-pill);
+  background: var(--gb-surface-2); border: 1px solid var(--gb-border);
+  color: var(--gb-muted); font-size: 0.82rem; font-weight: 600;
+}
+.gb-icon { width: 1.15rem; height: 1.15rem; vertical-align: middle; fill: currentColor; flex: none; }
+
+/* --------------------------------------------------------------------------
+   9. Component interaction styles (modal / tabs / dropdown / toast)
+   -------------------------------------------------------------------------- */
+/* Modal overlay */
+.gb-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: rgba(8, 12, 20, 0.55);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+}
+.gb-overlay > article, .gb-overlay > .gb-card { width: 100%; max-width: 32rem; margin: 0; box-shadow: var(--gb-shadow-lg); }
+
+/* Tabs */
+.gb-tabs { border-bottom: 1px solid var(--gb-border); display: flex; gap: 0.25rem; }
+.gb-tabs button {
+  width: auto; margin: 0; padding: 0.6rem 0.9rem; border: 0; background: none;
+  color: var(--gb-muted); font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; border-radius: 0;
+}
+.gb-tabs button:hover { color: var(--gb-text); }
+.gb-tabs button.active { color: var(--gb-accent); border-bottom-color: var(--gb-accent); }
+.gb-tabpanel { padding: 1.1rem 0.2rem; }
+
+/* Dropdown menu */
+.gb-menu {
+  list-style: none; margin: 0.4rem 0 0; padding: 0.35rem;
+  min-width: 11rem; background: var(--gb-surface);
+  border: 1px solid var(--gb-border); border-radius: var(--gb-radius);
+  box-shadow: var(--gb-shadow); position: absolute; z-index: 60;
+}
+.gb-menu li { margin: 0; }
+.gb-menu a {
+  display: block; padding: 0.5rem 0.7rem; border-radius: calc(var(--gb-radius) - 2px);
+  color: var(--gb-text); text-decoration: none; font-size: 0.92rem;
+}
+.gb-menu a:hover { background: var(--gb-surface-2); }
+
+/* Toast */
+.gb-toast {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 120;
+  min-width: 16rem; padding: 0.9rem 1.1rem;
+  background: var(--gb-surface); border: 1px solid var(--gb-border);
+  border-left: 3px solid var(--gb-accent);
+  border-radius: var(--gb-radius); box-shadow: var(--gb-shadow-lg);
+}
+
+/* Notification stack — bottom-right, stacked toasts/alerts (Alpine-driven) */
+.gb-toast-stack {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 130;
+  display: flex; flex-direction: column-reverse; gap: 0.6rem;
+  width: min(22rem, calc(100vw - 2rem));
+}
+.gb-toast-stack .gb-alert { background: var(--gb-surface); box-shadow: var(--gb-shadow-lg); }
+
+/* --------------------------------------------------------------------------
+   10. Docs layout (sidebar + content) and live examples
+   -------------------------------------------------------------------------- */
+.gb-docs { max-width: var(--gb-container); margin-inline: auto; display: block; }
+@media (min-width: 60rem) {
+  .gb-docs { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem; align-items: start; }
+}
+.gb-docs__nav {
+  position: sticky; top: 4.5rem; align-self: start;
+  padding: 1.25rem; max-height: calc(100vh - 5rem); overflow: auto;
+}
+.gb-docs__nav h4 { margin: 0 0 0.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gb-muted); }
+.gb-docs__nav a {
+  display: block; padding: 0.35rem 0.6rem; border-radius: var(--gb-radius);
+  color: var(--gb-muted); text-decoration: none; font-size: 0.92rem;
+}
+.gb-docs__nav a:hover { color: var(--gb-text); background: var(--gb-surface-2); }
+@media (max-width: 60rem) { .gb-docs__nav { display: none; } }
+
+.gb-docs__main { min-width: 0; padding: 1.25rem; }
+.gb-docs__section { padding: 2rem 0 2.5rem; border-bottom: 1px solid var(--gb-border); scroll-margin-top: 5rem; }
+.gb-docs__section:last-child { border-bottom: 0; }
+.gb-docs__section > h2 { font-size: 1.6rem; margin: 0 0 0.4rem; }
+.gb-docs__section > .gb-muted { margin: 0 0 1.25rem; }
+
+/* Live preview + code, the Bootstrap/Tailwind docs pattern */
+/* overflow:visible so floating UI (tooltips, menus) can escape the panel;
+   inner corners are rounded to match the panel border. */
+.gb-example { border: 1px solid var(--gb-border); border-radius: var(--gb-radius-lg); overflow: visible; }
+.gb-example__preview { padding: 1.75rem; background: var(--gb-bg-2); border-radius: var(--gb-radius-lg) var(--gb-radius-lg) 0 0; }
+.gb-example__code { border-top: 1px solid var(--gb-border); }
+.gb-example__code .gb-code { border: 0; border-radius: 0 0 var(--gb-radius-lg) var(--gb-radius-lg); background: var(--gb-surface-2); }
+
+/* --------------------------------------------------------------------------
+   11b. Additional components: alert, avatar, spinner, pagination
+   (accordion, breadcrumb, tooltip, switch, button-group, progress all use
+    Pico's native styling and need no rules here.)
+   -------------------------------------------------------------------------- */
+/* Alert / callout */
+.gb-alert {
+  display: flex; gap: 0.7rem; align-items: flex-start;
+  padding: 0.85rem 1rem; border-radius: var(--gb-radius);
+  border: 1px solid var(--gb-border); border-left: 3px solid var(--gb-accent);
+  background: var(--gb-surface-2);
+}
+.gb-alert__icon { flex: none; width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; color: var(--gb-accent); }
+.gb-alert__body { flex: 1; min-width: 0; }
+.gb-alert__close { background: none; border: 0; width: auto; padding: 0.1rem; cursor: pointer; color: var(--gb-muted); }
+.gb-alert__close:hover { color: var(--gb-text); }
+.gb-alert--info    { border-left-color: #2f7ce0; } .gb-alert--info    .gb-alert__icon { color: #2f7ce0; }
+.gb-alert--success { border-left-color: #1a9d52; } .gb-alert--success .gb-alert__icon { color: #1a9d52; }
+.gb-alert--warning { border-left-color: #d08400; } .gb-alert--warning .gb-alert__icon { color: #d08400; }
+.gb-alert--danger  { border-left-color: #d63a2e; } .gb-alert--danger  .gb-alert__icon { color: #d63a2e; }
+
+/* Avatar */
+.gb-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; overflow: hidden; flex: none;
+  background: var(--gb-accent-soft); color: var(--gb-accent); font-weight: 700;
+}
+.gb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.gb-avatar--sm { width: 1.75rem; height: 1.75rem; font-size: 0.78rem; }
+.gb-avatar--lg { width: 3.5rem; height: 3.5rem; font-size: 1.25rem; }
+.gb-avatar-group { display: inline-flex; }
+.gb-avatar-group .gb-avatar { box-shadow: 0 0 0 2px var(--gb-surface); margin-left: -0.6rem; }
+.gb-avatar-group .gb-avatar:first-child { margin-left: 0; }
+
+/* Spinner */
+.gb-spinner {
+  display: inline-block; width: 1.4rem; height: 1.4rem; vertical-align: middle;
+  border: 0.18rem solid var(--gb-border-strong); border-top-color: var(--gb-accent);
+  border-radius: 50%; animation: gb-spin 0.7s linear infinite;
+}
+.gb-spinner--lg { width: 2.2rem; height: 2.2rem; border-width: 0.26rem; }
+@keyframes gb-spin { to { transform: rotate(360deg); } }
+
+/* Pagination */
+.gb-pagination { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; list-style: none; padding: 0; margin: 0; }
+.gb-pagination a, .gb-pagination span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.2rem; height: 2.2rem; padding: 0 0.6rem; border-radius: var(--gb-radius);
+  border: 1px solid var(--gb-border); color: var(--gb-text); text-decoration: none; font-size: 0.9rem;
+}
+.gb-pagination a:hover { background: var(--gb-surface-2); }
+.gb-pagination .is-active { background: var(--gb-accent); color: var(--gb-on-accent); border-color: var(--gb-accent); }
+.gb-pagination .is-disabled { opacity: 0.45; pointer-events: none; }
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+.gb-footer { border-top: 1px solid var(--gb-border); background: var(--gb-bg-2); padding: 2.5rem 0; margin-top: 3rem; }
+.gb-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.gb-footer a { color: var(--gb-muted); text-decoration: none; }
+.gb-footer a:hover { color: var(--gb-text); }

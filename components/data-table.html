@@ -1,0 +1,17 @@
+<!-- Data table — server-driven with HTMX.
+     • Sortable headers: each <a hx-get> swaps the whole table from your endpoint.
+     • Rows: <tbody hx-get hx-trigger="load"> fetches the rows on first paint.
+     Your server returns the <tr> rows (see components/data-rows.html for the shape). -->
+<table>
+  <caption>Users</caption>
+  <thead>
+    <tr>
+      <th><a href="#" hx-get="/users?sort=name" hx-target="closest table" hx-swap="outerHTML">Name</a></th>
+      <th><a href="#" hx-get="/users?sort=age"  hx-target="closest table" hx-swap="outerHTML">Age</a></th>
+      <th>Location</th>
+    </tr>
+  </thead>
+  <tbody hx-get="/components/data-rows.html" hx-trigger="load" hx-swap="innerHTML">
+    <tr><td colspan="3" class="gb-muted">Loading rows…</td></tr>
+  </tbody>
+</table>

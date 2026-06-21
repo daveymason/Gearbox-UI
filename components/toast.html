@@ -1,0 +1,9 @@
+<!-- Toast — auto-dismissing notification (Alpine timer). Teleported to <body>. -->
+<div x-data="{ show:true }" x-init="setTimeout(()=>show=false, 3000)">
+  <template x-teleport="body">
+    <div class="gb-toast" x-show="show" x-cloak x-transition.opacity>
+      <strong>Saved</strong>
+      <div class="gb-muted">Your changes were saved successfully.</div>
+    </div>
+  </template>
+</div>
