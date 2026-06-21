@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.gearboxui</groupId>
+  <artifactId>gearbox-ui</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>Gearbox-UI</name>
+  <description>Backend-first UI toolkit (Pico.css + HTMX + Alpine.js) packaged as a WebJar.</description>
+  <url>https://github.com/daveymason/Gearbox-UI</url>
+
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+
+  <scm>
+    <url>https://github.com/daveymason/Gearbox-UI</url>
+    <connection>scm:git:https://github.com/daveymason/Gearbox-UI.git</connection>
+  </scm>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!--
+    Assets are served under the WebJar convention:
+      /webjars/gearbox-ui/0.1.0/gearbox.css
+    They are synced from the repo's dist/ into
+      src/main/resources/META-INF/resources/webjars/gearbox-ui/${version}/
+    by `npm run dist` before building.
+  -->
+</project>

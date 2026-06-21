@@ -1,0 +1,53 @@
+{
+  "name": "gearbox-ui",
+  "version": "0.1.0",
+  "description": "A minimal, backend-first UI toolkit built on Pico.css, HTMX, and Alpine.js. Plain, readable HTML components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Davey Mason",
+  "homepage": "https://github.com/daveymason/Gearbox-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daveymason/Gearbox-UI.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daveymason/Gearbox-UI/issues"
+  },
+  "keywords": [
+    "css",
+    "ui",
+    "pico",
+    "picocss",
+    "htmx",
+    "alpinejs",
+    "components",
+    "backend-first",
+    "no-build"
+  ],
+  "main": "dist/gearbox.js",
+  "module": "dist/gearbox.js",
+  "exports": {
+    ".": "./dist/gearbox.js",
+    "./css": "./dist/gearbox.css",
+    "./dist/*": "./dist/*"
+  },
+  "style": "dist/gearbox.css",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "dist/gearbox.js",
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node core/build.mjs",
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "dist": "npm run build && npm run sync-assets",
+    "prepublishOnly": "npm run build",
+    "serve": "python3 -m http.server 8080 --directory ."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

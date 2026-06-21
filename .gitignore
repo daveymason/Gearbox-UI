@@ -1,0 +1,23 @@
+# Build output (npm package contents)
+/dist/
+
+# npm
+/node_modules/
+npm-debug.log*
+*.tgz
+
+# Vendored asset copies synced into each ecosystem package
+/packages/ruby/vendor/assets/gearbox/
+/packages/ruby/*.gem
+/packages/ruby/pkg/
+/packages/java/src/main/resources/
+/packages/java/build/
+/packages/java/target/
+/packages/java/*.jar
+/packages/rust/assets/
+/packages/rust/target/
+/packages/rust/Cargo.lock
+
+# OS / editor
+.DS_Store
+*.swp

@@ -30,6 +30,13 @@ async function buildCSS() {
       console.warn('Skipping theme', t, e.message);
     }
   }
+
+  // Copy the icon sprite (components reference it via <use href="…/icons.svg#…">)
+  try {
+    await copyFile(new URL('./icons.svg', import.meta.url), `${DIST}/icons.svg`);
+  } catch (e) {
+    console.warn('Skipping icons.svg', e.message);
+  }
 }
 
 async function buildJS() {

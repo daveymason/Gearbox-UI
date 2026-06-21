@@ -1,0 +1,19 @@
+[package]
+name = "gearbox-ui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Backend-first UI toolkit (Pico.css + HTMX + Alpine.js). Embeds the Gearbox-UI assets for serving from any Rust web framework."
+homepage = "https://github.com/daveymason/Gearbox-UI"
+repository = "https://github.com/daveymason/Gearbox-UI"
+documentation = "https://docs.rs/gearbox-ui"
+readme = "README.md"
+keywords = ["css", "ui", "htmx", "pico", "assets"]
+categories = ["web-programming", "gui"]
+
+# The embedded assets under assets/ are synced from the repo's dist/ by
+# `npm run dist`; they are generated, not checked in. Build after syncing.
+include = ["src/**/*", "assets/**/*", "README.md", "Cargo.toml"]
+
+[dependencies]
